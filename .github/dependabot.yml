@@ -1,0 +1,43 @@
+# Um PR semanal com todas as atualizações minor/patch (uma execução de CI em vez de várias); major em PR separado.
+# Cooldown: 14 dias para versões recém-lançadas (mitiga pacote comprometido publicado e retirado em seguida).
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: 'deps'
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    # ESLint 10 e TypeScript 6 só sobem à mão: dependem de todos os plugins declararem suporte.
+    # @types/node acompanha o Node do projeto (24, .nvmrc), não a última major.
+    ignore:
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: 'ci'
+    groups:
+      actions:
+        patterns: ['*']

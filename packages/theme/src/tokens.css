@@ -1,0 +1,120 @@
+/*
+ * Tokens de interface da identidade Grafo (contrato público do pacote).
+ * A paleta está em `palette.ts`; um teste confere que este arquivo não diverge dela.
+ *
+ * Tema: cada cor é `light-dark(claro, escuro)` e segue `color-scheme`. Sem preferência, `color-scheme: light dark`
+ * acompanha o sistema; `data-theme="light"` ou `"dark"` no <html> a fixa. O contraste alto troca as cores por uma
+ * paleta de pelo menos 9:1 (WCAG 1.4.6). Tudo fica na camada `tec-tokens`: CSS do sistema, sem camada, sobrescreve.
+ *
+ * Contraste do padrão (WCAG 2.2): o conjunto de pares é verificado em `contrast.ts` e testado, em claro e escuro.
+ * As cores vivas da marca reprovam como texto e só servem de decoração.
+ */
+@layer tec-tokens, tec-seasonal;
+
+@layer tec-tokens {
+  :root {
+    color-scheme: light dark;
+
+    --tec-brand-blue: #0a84ff;
+    --tec-brand-indigo: #6a5df6;
+    --tec-brand-violet: #9a44f8;
+    --tec-brand-gradient: linear-gradient(90deg, #0a84ff 0%, #6a5df6 55%, #9a44f8 100%);
+
+    --tec-color-bg: light-dark(#f4f6fb, #0c0e14);
+    --tec-color-surface: light-dark(#ffffff, #141722);
+    --tec-color-text: light-dark(#0f1424, #eceef6);
+    --tec-color-text-muted: light-dark(#424a69, #a9afc5);
+    --tec-color-border: light-dark(#6f7795, #6a7290);
+    --tec-color-border-subtle: light-dark(#dde1ee, #262b3b);
+    --tec-color-accent: light-dark(#4a55d4, #9aa5ff);
+    --tec-color-on-accent: light-dark(#ffffff, #0b0e24);
+    --tec-color-accent-subtle: light-dark(#ecedfd, #1e2350);
+    --tec-color-error: light-dark(#b42318, #ff9d96);
+    --tec-color-error-bg: light-dark(#fef2f1, #2b1719);
+    --tec-color-success: light-dark(#05603a, #5fe3a1);
+    --tec-color-warning: light-dark(#8a4b00, #f5c04a);
+    --tec-color-info: light-dark(#1d4ed8, #8fb8ff);
+    /* Tons categóricos de selo (etapas de um fluxo, sem sentido de estado): protegidos, como os semânticos */
+    --tec-color-tone-violet: light-dark(#6d28d9, #c4a8ff);
+    --tec-color-tone-teal: light-dark(#0f766e, #5eead4);
+    --tec-color-table-header: light-dark(#eef0f8, #181b27);
+    --tec-color-row-hover: light-dark(#f3f4fd, #1b1f2e);
+
+    --tec-font-text: 'Inter', system-ui, sans-serif;
+    --tec-font-heading: 'Manrope', system-ui, sans-serif;
+    --tec-font-code: 'JetBrains Mono', ui-monospace, monospace;
+
+    --tec-space-1: 0.25rem;
+    --tec-space-2: 0.5rem;
+    --tec-space-3: 0.75rem;
+    --tec-space-4: 1rem;
+    --tec-space-6: 1.5rem;
+    --tec-space-8: 2rem;
+    --tec-radius: 0.375rem; /* controle: botão, campo, item de menu */
+    --tec-radius-lg: 0.625rem; /* cartão, painel, tabela e janela */
+    --tec-target-min: 2.25rem; /* 36 px: acima dos 24 px de WCAG 2.5.8, denso como um sistema */
+    --tec-control-height: 2.25rem; /* formulário padrão: 36 px */
+    --tec-control-height-dense: 2rem; /* tabela e filtro denso: 32 px, ainda acima dos 24 px de WCAG 2.5.8 */
+    --tec-focus: 3px solid var(--tec-color-accent);
+
+    /* Casca (topo e menu lateral): acompanha o tema. Claro: branco sobre o canvas cinza-azulado; escuro: mais fundo que o canvas */
+    --tec-shell-bg: light-dark(#ffffff, #0a0c11);
+    --tec-shell-hover: light-dark(#f0f2f9, #151824);
+    --tec-shell-active: light-dark(#e7e9fc, #1d2240);
+    --tec-shell-border: light-dark(#dde1ee, #232838);
+    --tec-shell-text: light-dark(#1b2140, #e8eaf3);
+    --tec-shell-text-muted: light-dark(#4a5170, #a3a9bf);
+    --tec-shell-accent: light-dark(#4a55d4, #9aa5ff);
+    --tec-shell-header-height: 3.5rem;
+    --tec-shell-menu-width: 14.5rem;
+    --tec-shell-menu-collapsed-width: 3.5rem;
+    --tec-shell-footer-height: 2rem;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  /* Contraste alto: 9:1 ou mais em todo texto; bordas e foco mais grossos; links sempre sublinhados */
+  :root[data-contrast='high'] {
+    --tec-color-bg: light-dark(#ffffff, #000000);
+    --tec-color-surface: light-dark(#ffffff, #000000);
+    --tec-color-text: light-dark(#000000, #ffffff);
+    --tec-color-text-muted: light-dark(#1a1a1a, #f2f2f2);
+    --tec-color-border: light-dark(#000000, #ffffff);
+    --tec-color-border-subtle: light-dark(#595959, #bfbfbf);
+    --tec-color-accent: light-dark(#2229b0, #b3bcff);
+    --tec-color-on-accent: light-dark(#ffffff, #000000);
+    --tec-color-accent-subtle: light-dark(#e8e9fb, #1a1f4d);
+    --tec-color-error: light-dark(#8a0b00, #ffb4ab);
+    --tec-color-error-bg: light-dark(#ffffff, #000000);
+    --tec-color-success: light-dark(#004d00, #7dffb3);
+    --tec-color-warning: light-dark(#6b3a00, #ffd24a);
+    --tec-color-info: light-dark(#0b2a8a, #b3d0ff);
+    --tec-color-tone-violet: light-dark(#4c1d95, #e4d6ff);
+    --tec-color-tone-teal: light-dark(#0b4f4a, #99f6e4);
+    --tec-color-table-header: light-dark(#e6e6e6, #1f1f1f);
+    --tec-color-row-hover: light-dark(#e8e9fb, #1a1f4d);
+    --tec-shell-bg: #000000;
+    --tec-shell-hover: #1f1f1f;
+    --tec-shell-active: #333333;
+    --tec-shell-border: #ffffff;
+    --tec-shell-text: #ffffff;
+    --tec-shell-text-muted: #ffffff;
+    --tec-shell-accent: #b3bcff;
+    --tec-focus: 4px solid var(--tec-color-accent);
+  }
+
+  /* Tamanho do texto: tudo é em rem, então basta mudar a raiz */
+  :root[data-text-size='large'] {
+    font-size: 112.5%;
+  }
+
+  :root[data-text-size='larger'] {
+    font-size: 125%;
+  }
+}
